@@ -17,7 +17,7 @@ internal static partial class Tools
     {
         ["name"] = l.Name,
         ["color"] = Acad.ColorJson(l.Color),
-        ["linetype"] = ((LinetypeTableRecord)c.Tr.GetObject(l.LinetypeObjectId, OpenMode.ForRead)).Name,
+        ["linetype"] = l.LinetypeObjectId.IsNull ? "Continuous" : ((LinetypeTableRecord)c.Tr.GetObject(l.LinetypeObjectId, OpenMode.ForRead)).Name,
         ["lineweight"] = Acad.LineWeightJson(l.LineWeight),
         ["on"] = !l.IsOff,
         ["frozen"] = l.IsFrozen,
@@ -55,7 +55,8 @@ internal static partial class Tools
         }
         else
         {
-            layer = new LayerTableRecord { Name = name };
+            // a new record has no linetype until one is set
+            layer = new LayerTableRecord { Name = name, LinetypeObjectId = c.Db.ContinuousLinetype };
             lt.UpgradeOpen();
             lt.Add(layer);
             c.Tr.AddNewlyCreatedDBObject(layer, true);
