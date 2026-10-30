@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="AutoCAD"
+  ProductType="Application"
+  Name="Claude Bridge"
+  Description="Localhost bridge that lets the Claude MCP server read and edit the live drawing."
+  AppVersion="0.1.0"
+  Author="sajzuniga"
+  ProductCode="{6C2F3B1E-4D7A-4E0B-9A51-0E8B3C7D2F41}"
+  UpgradeCode="{A9E4D0C2-7B13-4F6E-8D25-5C1F9B3E6A70}">
+  <CompanyDetails Name="sajzuniga" />
+  <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" SeriesMax="R26.0" />
+  <Components>
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" SeriesMax="R26.0" />
+    <ComponentEntry
+      AppName="ClaudeBridge"
+      ModuleName="./Contents/ClaudeBridge.dll"
+      AppDescription="Claude MCP bridge (127.0.0.1)"
+      LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>
